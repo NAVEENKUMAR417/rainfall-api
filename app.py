@@ -1,8 +1,17 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 import numpy as np
 import joblib
 
 app = FastAPI()
+
+#  CORS ENABLED
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 model = joblib.load("rainfall_model.pkl")
 
@@ -10,6 +19,7 @@ model = joblib.load("rainfall_model.pkl")
 @app.get("/")
 def home():
     return {"message": "Rainfall Prediction API is running"}
+
 
 @app.post("/predict")
 def predict(data: dict):
